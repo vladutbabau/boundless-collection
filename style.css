@@ -1,0 +1,306 @@
+/* =========================
+   Variabile & bază
+   ========================= */
+   :root{
+    --rose:#f7cfe1;
+    --rose-2:#f9e7ef;
+    --white:#fff;
+    --text:#2a2a2a;
+    --muted:#6b6b6b;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(234,168,197,.25);
+  }
+  
+  *{ box-sizing:border-box }
+  html,body{
+    margin:0;
+    font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color:var(--text);
+    background:linear-gradient(180deg,var(--white),var(--rose-2));
+  }
+  a{ color:inherit; text-decoration:none }
+  img{ max-width:100%; display:block }
+  .container{ width:min(1100px,92%); margin-inline:auto }
+  
+  /* =========================
+     HEADER & NAVBAR – DESKTOP
+     ========================= */
+  .header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid #ffeaf3;
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:1rem; padding:1rem 0;
+  }
+  
+  .brand{
+    display:flex; align-items:center; gap:.6rem; white-space:nowrap;
+  }
+  .brand-logo{
+    width:48px; height:48px; border-radius:50%;
+    background:linear-gradient(135deg,var(--rose),var(--white));
+    display:grid; place-items:center; box-shadow:var(--shadow);
+  }
+  .brand-logo span{ font-weight:600; color:#ad5f86 }
+  .brand-title{
+    font-family:'Playfair Display',serif; font-weight:600; font-size:1.45rem;
+  }
+  
+  /* buton hamburger – ascuns pe desktop */
+  .nav-toggle{ display:none; }
+  
+  /* meniul principal pe desktop */
+  #mainmenu{
+    display:flex;                 /* IMPORTANT: vizibil pe desktop */
+    align-items:center;
+    gap:.9rem;
+    margin:0; padding:0; list-style:none;
+  }
+  #mainmenu > li > a,
+  .dropbtn{
+    font-family:'Playfair Display',serif;
+    font-weight:500; font-size:1.1rem;
+    padding:.35rem .6rem; border-radius:999px;
+    transition:background .2s,color .2s;
+    background:transparent; border:0; cursor:pointer;
+  }
+  #mainmenu > li > a:hover,
+  .dropbtn:hover{ background:var(--rose-2); color:#ad5f86 }
+  
+  /* butonul WhatsApp din navbar */
+  #mainmenu .cta{
+    font-family:Poppins, sans-serif;
+    font-weight:600;
+    background:var(--rose);
+    border:1px solid #ffd8e7;
+    box-shadow:var(--shadow);
+  }
+  
+/* Dropdown "Produse" */
+.dropdown{ position:relative }
+
+/* Butonul */
+.dropbtn{
+  font-family:'Playfair Display', serif; font-weight:500; font-size:1.1rem;
+  background:transparent; border:0; padding:.35rem .6rem;
+  border-radius:999px; display:inline-flex; align-items:center; gap:.35rem;
+  cursor:pointer; transition:background .2s,color .2s;
+}
+.dropbtn::after{ content:"▼"; font-size:.6rem; margin-top:1px; transition:transform .15s ease }
+[aria-expanded="true"].dropbtn::after{ transform:rotate(180deg) }
+.dropbtn:hover{ background:var(--rose-2); color:#ad5f86 }
+
+/* Lista */
+.dropdown .menu{
+  position:absolute;
+  top:100%;                 /* fara spatiu intre buton si meniu */
+  left:0;
+  min-width:220px;
+  background:#fff;
+  border:1px solid #ffe1ee;
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  padding:.4rem;
+  margin-top:.35rem;        /* daca vrei o umbra mica, nu e "gap" real */
+  display:none;
+  z-index:1000;
+}
+.dropdown .menu li{ list-style:none }
+.dropdown .menu a{ display:block; padding:.6rem .8rem; border-radius:8px }
+.dropdown .menu a:hover{ background:var(--rose-2) }
+
+/* Punte transparenta (ca sa nu "cada" hover-ul cand cobori in meniu) */
+.dropdown::after{
+  content:"";
+  position:absolute;
+  left:0; right:0;
+  top:100%;
+  height:8px;               /* mica zona invizibila */
+}
+
+/* Arata meniul cand dropdown-ul e deschis pe click */
+.dropdown.open .menu{ display:block }
+
+/* Pe desktop pastram si deschiderea la hover, dar fara sa incomodeze click-ul */
+@media (hover:hover){
+  .dropdown:hover .menu{ display:block }
+}
+
+  
+  /* =========================
+     HERO
+     ========================= */
+  .hero{
+    display:grid; grid-template-columns:1.1fr .9fr;
+    gap:2rem; align-items:center; padding:2.5rem 0 1.5rem;
+  }
+  .hero-card{
+    background:#fff; border-radius:var(--radius);
+    padding:2rem; box-shadow:var(--shadow); text-align:center;
+  }
+  .hero h1{
+    font-family:'Playfair Display',serif; font-weight:600;
+    font-size:clamp(1.8rem,3vw,2.6rem);
+    line-height:1.15; margin:0 0 .6rem;
+  }
+  .hero p{ color:var(--muted); margin:0 0 1rem; text-align:center }
+  .hero-img{ border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow) }
+  
+  /* =========================
+     SECȚIUNI / GRID / CARDURI
+     ========================= */
+  section{ padding:2.2rem 0 }
+  .section-title{
+    font-size:1.6rem; margin:0 0 .8rem; font-family:'Playfair Display',serif;
+  }
+  .section-sub{ margin:0 0 1.2rem; color:var(--muted) }
+  
+  .grid{ display:grid; grid-template-columns:repeat(12,1fr); gap:1.1rem }
+  .card, .products .item{
+    background:#fff; border:1px solid #ffe1ee; border-radius:var(--radius); box-shadow:var(--shadow)
+  }
+  .card{ grid-column:span 4; padding:1rem }
+  .card h3{ margin:.3rem 0 .1rem; font-size:1.05rem; font-family:'Playfair Display',serif }
+  .card p{ margin:.25rem 0; color:var(--muted) }
+  
+  /* =========================
+     TOOLBAR + PRODUSE
+     ========================= */
+  .toolbar{
+    display:flex; flex-wrap:wrap; gap:.6rem;
+    align-items:center; justify-content:space-between; margin-bottom:1rem;
+  }
+  .search{ flex:1; min-width:220px; display:flex; gap:.5rem }
+  .search input{
+    flex:1; padding:.7rem .9rem; border-radius:999px; border:1px solid #ffd8e7; background:#fff;
+  }
+  .filter{ display:flex; gap:.4rem; flex-wrap:wrap }
+  .filter .pill{
+    padding:.55rem .9rem; border-radius:999px; border:1px solid #ffd8e7; background:#fff; cursor:pointer
+  }
+  .filter .pill[aria-pressed="true"], .filter .pill:hover{ background:var(--rose-2) }
+  
+  .products .item{ grid-column:span 3; overflow:hidden; display:flex; flex-direction:column }
+  .item .media{ aspect-ratio:4/3; background:var(--rose-2); display:grid; place-items:center }
+  .item .content{ padding:.9rem }
+  .price{ font-weight:600; color:#9a5a78 }
+  .pill{ font-size:.8rem; color:#9a5a78; background:#fff0f6; border:1px solid #ffd8e7; border-radius:999px; padding:.25rem .6rem }
+  .muted{ color:var(--muted) }
+  .actions{ display:flex; gap:.6rem; margin-top:auto; padding:.9rem; border-top:1px solid #ffe8f2 }
+  .btn{ flex:1; padding:.6rem .8rem; border-radius:12px; border:1px solid #ffd8e7; background:#fff; cursor:pointer }
+  .btn.primary{ background:var(--rose); font-weight:600 }
+  
+  /* =========================
+     ADMIN (editor local)
+     ========================= */
+  details.admin{
+    margin-top:1.2rem; border:1px dashed #ffcade; border-radius:var(--radius); padding:1rem; background:#fff
+  }
+  .admin form{ display:grid; gap:.6rem; grid-template-columns:repeat(6,1fr) }
+  .admin input, .admin textarea, .admin select{
+    width:100%; padding:.55rem .7rem; border:1px solid #ffd8e7; border-radius:10px; background:#fff
+  }
+  .admin textarea{ grid-column:span 6; min-height:70px }
+  .admin .col-3{ grid-column:span 3 }
+  .admin .col-2{ grid-column:span 2 }
+  .admin .col-6{ grid-column:span 6 }
+  .admin .help{ font-size:.85rem; color:#9a5a78 }
+  
+  /* =========================
+     ABOUT & CONTACT
+     ========================= */
+  .about{ display:grid; grid-template-columns:1fr 1fr; gap:1.4rem }
+  .about .panel{ background:#fff; border:1px solid #ffe1ee; border-radius:var(--radius); padding:1.1rem; box-shadow:var(--shadow) }
+  .contact form{ display:grid; gap:.7rem }
+  .contact input, .contact textarea{
+    padding:.7rem .9rem; border:1px solid #ffd8e7; border-radius:12px; background:#fff
+  }
+  .qr-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:.8rem; margin-top:1rem }
+  .qr-grid figure{ border:1px solid #ffe1ee; border-radius:12px; padding:.6rem; background:#fff }
+  .qr-grid figcaption{ color:var(--muted); margin-top:.3rem; text-align:center }
+  
+  /* =========================
+     FOOTER
+     ========================= */
+  footer{
+    margin-top:2rem; padding:1.2rem 0;
+    background:#fff; border-top:1px solid #ffe8f2; color:#7a6b73
+  }
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap
+  }
+  
+  /* =========================
+     Buton WhatsApp plutitor
+     ========================= */
+  .whatsapp-wrapper{
+    position:fixed; right:18px; bottom:18px;
+    display:inline-flex; align-items:center; gap:.55rem;
+    padding:.7rem 1rem; background:#25D366; color:#fff;
+    border-radius:999px; font-weight:600; text-decoration:none;
+    box-shadow:0 6px 18px rgba(0,0,0,.25); z-index:9999;
+    transition:transform .15s ease;
+  }
+  .whatsapp-wrapper:hover{ transform:scale(1.05) }
+  .whatsapp-wrapper span{ font-size:.95rem; line-height:1 }
+  
+  /* =========================
+     RESPONSIVE
+     ========================= */
+  @media (max-width:1100px){
+    #mainmenu{ gap:.7rem }
+    #mainmenu > li > a, .dropbtn{ font-size:1rem; padding:.3rem .5rem }
+    .nav{ gap:1rem }
+  }
+  
+  @media (max-width:960px){
+    .hero{ grid-template-columns:1fr }
+    .card{ grid-column:span 6 }
+    .products .item{ grid-column:span 6 }
+    .about{ grid-template-columns:1fr }
+  }
+  
+  @media (max-width:540px){
+    .card{ grid-column:span 12 }
+    .products .item{ grid-column:span 12 }
+    .brand-title{ font-size:1.3rem }
+  }
+  
+  /* =========================
+     NAVBAR – MOBIL / TABLETE
+     ========================= */
+  @media (max-width:900px){
+    .nav{ gap:.6rem }
+    .brand-title{ font-size:1.2rem }
+  
+    .nav-toggle{
+      display:inline-flex; align-items:center; justify-content:center;
+      width:40px; height:40px; border:1px solid #ffe1ee; border-radius:12px; background:#fff;
+      box-shadow:var(--shadow);
+    }
+    .nav-toggle::after{ content:"☰"; font-size:1.1rem }
+    .menu-open .nav-toggle::after{ content:"✕" }
+  
+    nav{ position:relative }
+    #mainmenu{
+      position:absolute; top:100%; right:0;
+      background:#fff; border:1px solid #ffe1ee; border-radius:12px; box-shadow:var(--shadow);
+      padding:.6rem; margin-top:.4rem;
+      display:none;                     /* ascuns implicit pe mobil */
+      flex-direction:column; align-items:stretch; gap:.2rem;
+      min-width:220px; max-height:60vh; overflow:auto; z-index:1000;
+    }
+    .menu-open #mainmenu{ display:flex } /* JS adaugă .menu-open pe <body> */
+  
+    #mainmenu > li > a, .dropbtn{ font-size:1rem; padding:.45rem .6rem }
+  
+    /* dropdown în panoul mobil – la click, nu la hover */
+    .dropdown .menu{ position:static; display:none; box-shadow:none; border:none; padding:0 }
+    .dropdown.open .menu{ display:block }
+    .dropbtn::after{ content:"▼"; font-size:.6rem; margin-left:.35rem; transition:transform .2s ease }
+    .dropdown.open .dropbtn::after{ transform:rotate(180deg) }
+  }
+  
